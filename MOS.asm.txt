@@ -1,0 +1,106 @@
+org 100h
+
+section .data
+
+menu db 13,10,"====== Mini OS Simulator ======",13,10
+     db "1. Create Process",13,10
+     db "2. Display Processes",13,10
+     db "3. Schedule Processes",13,10
+     db "4. Memory Information",13,10
+     db "5. Quit",13,10
+     db "Enter Choice: $"
+
+createMsg db 13,10,"Process Created Successfully!$"
+
+displayMsg db 13,10,"Displaying Processes...",13,10
+           db "PID:101 Process1 256KB",13,10
+           db "PID:102 Process2 512KB$"
+
+scheduleMsg db 13,10,"Scheduling Processes...$"
+
+memoryMsg db 13,10,"Total Memory : 4096 KB",13,10
+          db "Used Memory  : 1024 KB",13,10
+          db "Free Memory  : 3072 KB$"
+
+invalidMsg db 13,10,"Invalid Choice!$"
+
+exitMsg db 13,10,"Exiting Mini OS Simulator...$"
+
+section .text
+
+start:
+
+menu_loop:
+
+    mov dx, menu
+    mov ah, 09h
+    int 21h
+
+    mov ah, 01h
+    int 21h
+
+    cmp al, '1'
+    je create_process
+
+    cmp al, '2'
+    je display_process
+
+    cmp al, '3'
+    je schedule_process
+
+    cmp al, '4'
+    je memory_info
+
+    cmp al, '5'
+    je exit_program
+
+    jmp invalid_choice
+
+create_process:
+
+    mov dx, createMsg
+    mov ah, 09h
+    int 21h
+
+    jmp menu_loop
+
+display_process:
+
+    mov dx, displayMsg
+    mov ah, 09h
+    int 21h
+
+    jmp menu_loop
+
+schedule_process:
+
+    mov dx, scheduleMsg
+    mov ah, 09h
+    int 21h
+
+    jmp menu_loop
+
+memory_info:
+
+    mov dx, memoryMsg
+    mov ah, 09h
+    int 21h
+
+    jmp menu_loop
+
+invalid_choice:
+
+    mov dx, invalidMsg
+    mov ah, 09h
+    int 21h
+
+    jmp menu_loop
+
+exit_program:
+
+    mov dx, exitMsg
+    mov ah, 09h
+    int 21h
+
+    mov ah, 4ch
+    int 21h
